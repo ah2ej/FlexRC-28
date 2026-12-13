@@ -599,9 +599,9 @@
         <label class="toggle-label" title="Tuning Step: choose base per-encoder-step Hz">
           <div style="display:flex;align-items:center;gap:8px;">
             <div class="range-wrap compact-range">
-              <input type="range" id="tuning-step-range" min="0" max="4" step="1" value="4" />
+              <input type="range" id="tuning-step-range" min="0" max="5" step="1" value="4" />
               <div class="range-ticks">
-                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
             <div id="tuning-step-val" style="width:52px; text-align:right; font-family:var(--mono); color:var(--text);">100 Hz</div>
@@ -696,7 +696,7 @@ let flexConnected = false;
 let currentTuneRate = 'slow';
 let currentUserTuningStep = null;
 let autoConnectAttempted = false;
-const TUNING_STEP_VALUES = [1,5,10,50,100];
+const TUNING_STEP_VALUES = [1,5,10,50,100,1000];
 
 const BUTTON_SLOTS = [
   { key: 'ptt_press',  label: 'PTT Press'  },
@@ -734,7 +734,7 @@ async function init() {
     let idx = TUNING_STEP_VALUES.indexOf(initHz);
     if (idx === -1) idx = TUNING_STEP_VALUES.length - 1; // default to 100
     if (tuningRange) tuningRange.value = idx;
-    if (tuningVal) tuningVal.textContent = `${TUNING_STEP_VALUES[idx]} Hz`;
+    if (tuningVal) tuningVal.textContent = TUNING_STEP_VALUES[idx] === 1000 ? '1 kHz' : `${TUNING_STEP_VALUES[idx]} Hz`;
   } catch (e) {}
   try { refreshTuningStep(); } catch (e) {}
 
@@ -879,7 +879,7 @@ function bindEvents() {
   const tuningVal = document.getElementById('tuning-step-val');
   function updateTuningValDisplay(idx) {
     const hz = TUNING_STEP_VALUES[Math.max(0, Math.min(TUNING_STEP_VALUES.length-1, Number(idx)))] || 100;
-    if (tuningVal) tuningVal.textContent = `${hz} Hz`;
+    if (tuningVal) tuningVal.textContent = hz === 1000 ? '1 kHz' : `${hz} Hz`;
     return hz;
   }
   if (tuningRange) {

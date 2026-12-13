@@ -15,7 +15,7 @@ FlexRC-28 connects an Icom RC-28 USB remote encoder to a FlexRadio FLEX-6000/800
 
 - **Dial tuning** — velocity-sensitive, slow (10 Hz/step) and fast (100 Hz/step) modes
 - **Tuning Sensitivity** — determines how much physical rotation is required before a frequency change is sent to the radio; at the rightmost (maximum) position every detected wheel movement triggers a step, while sliding left requires progressively more rotation before a step fires — useful for high-gearing the dial so a full rotation only nudges the frequency a small amount
-- **Tuning Step** — determines the frequency step size applied on each detected rotation increment; moving the slider left selects a smaller step (e.g. 1 Hz) while the rightmost position selects a larger step (e.g. 100 Hz); together with Tuning Sensitivity, sliding both controls toward the left makes the frequency change very slowly and allows fine, precise tuning with the RC-28 wheel
+- **Tuning Step** — determines the base frequency step size applied on each detected rotation increment; choose from 1 Hz to 1 kHz, with the rightmost position selecting 1 kHz; together with Tuning Sensitivity, sliding both controls toward the left makes the frequency change very slowly and allows fine, precise tuning with the RC-28 wheel
 - **Step snapping** — switches between step sizes with automatic frequency boundary snap
 - **Snap tuning** — optionally snaps to the nearest 1 kHz or 500 Hz after dial tuning or panadapter clicks
 - **PTT** — momentary press-and-hold, or hold 2.5 seconds to latch TX on; tap again to release
