@@ -462,10 +462,11 @@
   .compact-range { width: 90px; }
   .compact-range .range-ticks span { height: 6px; }
   .compact-range .range-ticks span:nth-child(1) { left: 0%; }
-  .compact-range .range-ticks span:nth-child(2) { left: 25%; }
-  .compact-range .range-ticks span:nth-child(3) { left: 50%; }
-  .compact-range .range-ticks span:nth-child(4) { left: 75%; }
-  .compact-range .range-ticks span:nth-child(5) { left: 100%; }
+  .compact-range .range-ticks span:nth-child(2) { left: 20%; }
+  .compact-range .range-ticks span:nth-child(3) { left: 40%; }
+  .compact-range .range-ticks span:nth-child(4) { left: 60%; }
+  .compact-range .range-ticks span:nth-child(5) { left: 80%; }
+  .compact-range .range-ticks span:nth-child(6) { left: 100%; }
 
   /* ── Save row ── */
   .save-row {
@@ -587,12 +588,12 @@
         <label class="toggle-label" title="Tuning Step: choose base per-encoder-step Hz">
           <div style="display:flex;align-items:center;gap:8px;">
             <div class="range-wrap compact-range">
-              <input type="range" id="tuning-step-range" min="0" max="4" step="1" value="4" />
+              <input type="range" id="tuning-step-range" min="0" max="5" step="1" value="4" />
               <div class="range-ticks">
-                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
-            <div id="tuning-step-val" style="width:52px; text-align:right; font-family:var(--mono); color:var(--text);">100 Hz</div>
+            <div id="tuning-step-val" style="width:60px; text-align:right; font-family:var(--mono); color:var(--text);">100 Hz</div>
           </div>
           Tuning Step
         </label>
@@ -684,7 +685,7 @@ let flexConnected = false;
 let currentTuneRate = 'slow';
 let currentUserTuningStep = null;
 let autoConnectAttempted = false;
-const TUNING_STEP_VALUES = [1,5,10,50,100];
+const TUNING_STEP_VALUES = [1, 5, 10, 50, 100, 1000];
 
 const BUTTON_SLOTS = [
   { key: 'ptt_press',  label: 'PTT Press'  },
